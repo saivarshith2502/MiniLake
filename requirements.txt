@@ -1,0 +1,28 @@
+# MiniLake – direct dependencies
+
+# ingestion
+requests          # API ingestion
+urllib3           # Retry/backoff for HTTP (also used by requests)
+
+# storage + query
+duckdb            # query engine + metadata catalog storage
+pyarrow           # Parquet read/write, schema and column stats
+pandas            # transforms: type casting, JSON arrays -> rows
+
+# unstructured text -> metadata
+beautifulsoup4    # Wikipedia HTML -> clean text
+lxml              # fast HTML parser used by BeautifulSoup
+spacy             # named entities: places, dates, organisations
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+dateparser        # normalises dates found in text ("26 December 2004" -> 2004-12-26)
+scikit-learn      # TF-IDF: distinctive keywords per article
+
+# reporting
+matplotlib        # benchmark plots
+tqdm              # ingestion progress bars
+
+h3                # hexagonal map cells: spatial metadata per file / per article
+geonamescache     # offline city + country lookup for place names spaCy finds
+
+# platform
+tzdata; sys_platform == "win32"   # time-zone database (Windows only)

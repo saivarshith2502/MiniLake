@@ -1,0 +1,31 @@
+[project]
+name = "minilake"
+version = "0.1.0"
+description = "MiniLake: a small multi-source data lake with a metadata catalog"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "dateparser>=1.5.1",
+    "duckdb>=2.0.1",
+    "en-core-web-sm",
+    "geonamescache>=3.0.2",
+    "h3>=4.5.1",
+    "lxml>=6.2.1",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.2",
+    "pathlib>=1.0.1",
+    "pyarrow>=26.0.1",
+    "requests>=2.34.2",
+    "scikit-learn>=1.10.0",
+    "spacy>=3.8.21",
+    "tqdm>=4.70.2",
+    "tzdata>=2026.6 ; sys_platform == 'win32'",
+    "urllib3>=2.8.1",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+en-core-web-sm = { url = "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" }
